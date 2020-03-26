@@ -2,7 +2,18 @@ The following guide will help you get started with your custom kernel driver dev
 
 In my eternal journey of life exploring FPGAs and mastering every aspect that I can I have been diving into developing a system to take advantage of multi-core processing. Looking through all of the Documentation that Xilinx provides, I have implemented just about every example design provided (albeit just about everything is from years ago).
 
-The most helpful resources probably come from [UG1078](https://www.xilinx.com/support/documentation/application_notes/xapp1078-amp-linux-bare-metal.pdf)
+I hope this guide will help close the gap in understanding the intricacies of embedded linux on Xilinx devices. There are plenty of ways to do all kinds of things with embedded linux, yes I am aware, however, I prefer to have a workflow that is efficient, and requires as little customization as possible to achieve the foundation of what I am trying to do.
+
+A little background, I was working on a system that would act as a Hardware-in-the-loop translation board. Basically there is a program running on the host machine that would send out data over a TCP socket updating at a rate of 100Hz, and send out the data through its respective hardware IP cores in a "Slave" configuration. The objective is to be able to connect this system to a Device Under Test (DUT) such as a microcontroller, and act as a slave sensor device, e.g barometric pressure sensor. The IP cores consist of xilinx provided IP cores, UART, SPI, I2C (since most digital MEMs sensors communicate over these protocols).
+
+What makes this project particularly interesting, is that first it is operating in a slave mode, which almost every kernel driver for Xilinx IP included in the kernel, does not support slave mode. If anyone has a comment on this please let me know! With the vast amount of information on the internet, it is entirely possible that it exists.
+
+The most helpful resources probably come from:
+
+[xapp1078-amp-linux-bare-metal](https://www.xilinx.com/support/documentation/application_notes/xapp1078-amp-linux-bare-metal.pdf)
+
+[xapp1079-amp-bare-metal-cortex-a9](https://www.xilinx.com/support/documentation/application_notes/xapp1079-amp-bare-metal-cortex-a9.pdf)
+
 
 *Please be advised* This guide will be using practices that I have developed over years of working with the Xilinx toolset and my own experience with Linux. Many of the file path locations that I use are my own personal decisions, e.g if you prefer to install petalinux or vivado in different directories, be my guest, I will be sharing my workflow and providing tips to hopefully make everyone love FPGAs!!! If only....ok now for the fun stuff!
 
