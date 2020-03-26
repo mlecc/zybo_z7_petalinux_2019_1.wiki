@@ -32,7 +32,7 @@ Move the installer to the directory created in the previous step
 Since the /opt folder requires root permissions, and you don't want to install as root, change the ownership of the petalinux directory
 ``` sudo chown $USER:$USER -R /opt/plnx_2019.1 ```
 Run the installer
-``` ./petalinux-v2019.1-final-installer.run
+``` ./petalinux-v2019.1-final-installer.run ```
 
 ### Setup Environment
 I prefer to create aliases for everything, again, my preference.
@@ -40,10 +40,20 @@ I prefer to create aliases for everything, again, my preference.
 Create an alias in ~/.bashrc
 Open ~/.bashrc with your favorite text editor
 ``` vim ~/.bashrc ```
+
 Add the following lines to create an alias to setup vivado and petalinux
 
 ``` alias setup_vivado_2019_1="source /tools/Xilinx/Vivado/2019.1/settings64.sh" ```  
 ``` alias setup_petalinux_2019_1="source /opt/plnx_2019.1/settings.sh" ```
+
+Close the editor, and source bashrc to add the aliases to your environment (you can also just open a new terminal window)
+``` source ~/.bashrc ```
+
+In a terminal window, execute the aliases you just created to setup the environment
+``` setup_vivado_2019_1 && setup_petalinux_2019_1 ```
+
+
+
 
 
 
