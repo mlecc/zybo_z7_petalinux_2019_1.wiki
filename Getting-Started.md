@@ -23,14 +23,17 @@
 ```https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/embedded-design-tools/2019-1.html ```  
 
 Change permissions of the installer
-``` sudo chmod +x petalinux-v2019.1-final-installer.run ```  
+``` sudo chmod +x petalinux-v2019.1-final-installer.run ``` 
+ 
 Make a directory in the /opt for petalinux, the name does not matter, I chose "plnx_2019.1" because its useful
-
 ``` $ sudo mkdir /opt/plnx_2019.1 ```
+
 Move the installer to the directory created in the previous step
 ``` $ sudo mv petalinux-v2019.1-final-installer.run ```
+
 Since the /opt folder requires root permissions, and you don't want to install as root, change the ownership of the petalinux directory
 ``` $ sudo chown $USER:$USER -R /opt/plnx_2019.1 ```
+
 Run the installer
 ``` $ ./petalinux-v2019.1-final-installer.run ```
 
