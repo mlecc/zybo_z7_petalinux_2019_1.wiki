@@ -2,7 +2,7 @@ The following guide will help you get started with your custom kernel driver dev
 
 In my eternal journey of life exploring FPGAs and mastering every aspect that I can I have been diving into developing a system to take advantage of multi-core processing. Looking through all of the Documentation that Xilinx provides, I have implemented just about every example design provided (albeit just about everything is from years ago).
 
-The most helpful resources probably come from [UG1078]<https://www.xilinx.com/support/documentation/application_notes/xapp1078-amp-linux-bare-metal.pdf>
+The most helpful resources probably come from [UG1078](https://www.xilinx.com/support/documentation/application_notes/xapp1078-amp-linux-bare-metal.pdf)
 
 *Please be advised* This guide will be using practices that I have developed over years of working with the Xilinx toolset and my own experience with Linux. Many of the file path locations that I use are my own personal decisions, e.g if you prefer to install petalinux or vivado in different directories, be my guest, I will be sharing my workflow and providing tips to hopefully make everyone love FPGAs!!! If only....ok now for the fun stuff!
 
