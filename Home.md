@@ -1,7 +1,11 @@
 ## Welcome to the zybo_z7_petalinux_2019_1 wiki!
 
-This page contains information related to developing custom drivers for use with petalinux on the Zybo Z7-20. Should the reader notice an error please do not hesitate to open an issue or contact the maintainers!
+This page contains information related to developing custom drivers for use with petalinux on the Zybo Z7-20. 
+
+Should the reader notice an error please do not hesitate to open an issue or contact the maintainers!
 The following guide will help you get started with your custom kernel driver development
+
+*** 
 
 In my eternal journey of life exploring FPGAs and mastering every aspect that I can I have been diving into developing a system to take advantage of multi-core processing. Looking through all of the Documentation that Xilinx provides, I have implemented just about every example design provided (albeit just about everything is from years ago).
 
