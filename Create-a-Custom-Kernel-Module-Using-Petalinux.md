@@ -8,6 +8,21 @@ For this example, we will be using the module named "waffles", this is arbitrary
 
 ``` peta_zybo/$ petalinux-create -t modules --name waffles --enable ```
 
+Petalinux has created a skeleton template code for the waffles module. It is a simple hello world type of linux kernel program. Let's build the kernel with the new module and see if we can verify its operation. As it stands, the module is built and inserted into the linux kernel. There are two ways to test the kernel, reprogram the FPGA or use SCP to transfer the kernel to the ZYBO
+
+If you are unsure where the kernel driver is located, lets use the find command!
+
+Navigate to the top level Petalinux project directory (peta_zybo)
+
+```  peta_zybo/$ find ./ -name "*.ko"  ```
+
+
+
+
+
+
+### Modify kernel code
+
 After the module template code is generated let's go see where it is located.
 
 Whenever we are making changes, all user created content goes in the *project_spec* directory.
@@ -22,7 +37,6 @@ List the contents of the waffles module
 
 ``` peta_zybo/$ ls project-spec/meta-user/recipes-modules/waffles/files ```
 
-In your favorite text editor, open *waffles.c*
+In your favorite text editor, open the kernel module c file *waffles.c*
+
 ``` peta_zybo/$ vim project-spec/meta-user/recipes-modules/waffles/files/waffles.c ```
-
-
