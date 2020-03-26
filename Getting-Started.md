@@ -19,7 +19,7 @@
 ### Petalinux 2019.1
 - Download Petalinux 2019.1
 
-```https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/embedded-design-tools/2019-1.html```  
+```https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/embedded-design-tools/2019-1.html ```  
 
 Change permissions of the installer
 ``` sudo chmod +x petalinux-v2019.1-final-installer.run ```  
