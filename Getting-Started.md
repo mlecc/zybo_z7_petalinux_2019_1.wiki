@@ -10,6 +10,24 @@ A little background, I was working on a system that would act as a Hardware-in-t
 
 What makes this project particularly interesting, is that first it is operating in a slave mode, which almost every kernel driver for Xilinx IP included in the kernel, does not support slave mode. If anyone has a comment on this please let me know! With the vast amount of information on the internet, it is entirely possible that it exists.
 
+Previous Attempts:
+My goal in this project was to stay away from an operating system as much as humanly possible, why? Exactly the reason for this guide. It adds great complexity to the project, bare metal is nice because you can make your changes, compile, launch the debugger, quick simple, you can use all the example driver code from Xilinx.
+
+When you introduce an operation system into the mix, immediately, you need to create the FSBL, bootloader, rootfs, etc... pop in the SD card, mount it, copy the files over, unmount it, take it out, put it in the FPGA... 
+This gets very time consuming...Did I mention now you need to compile the linux kernel and uboot and generate the device tree? Have you ever tried doing this? Good luck. Its possible, but unless you are knowledgeable about Linux, the kernel, operating systems, bootloaders, configuring everything correctly, debugging uboot, the kernel, wait where do I find the correct filesystem? How do I format the SD card again? What are the partition commands? Oh wait everything online is outdated, its only for a specific development kit, or you need a BSP, that does not exist for my board, but how do you adapt it to your board? Do you get my drift? Productivity and efficiency. This is the method I used to take through graduate school, very tedious, and custom everything... Now that I am in the real world, its all about how quickly can I get it up and running, and what can I reuse.
+
+Many times in the past I have tried to dive into petalinux, but I do not think the tools were 100% stable in my previous expereience and documentation is very vague and limited (which is understandable because of supporting so many platforms, I am not blaming Xilinx, again, it is simply just a knowledge deficit, and knowing how to connect the pieces). I do think that now everything is working pretty well.
+
+1. Bare-metal implementation
+ - I was able to get the lWip stack running in a bare metal project with TCP sockets communicating
+ - I was able to get a project with all of the IP cores and respective driver code working in slave mode ( tested polling mode and completely interrupt driven )
+ - I was not able to run both the lWip stack and the IP cores together in one program, my assumption is that there is just too much going on between the TCP socket comms and various IP cores operating in slave mode ( requires tighter timing constraints over Master, as a slave you are waiting and responding via the protocol and must remain within protocol timing limitations, as opposed to polling a sensor for data )
+ - Naturally my next step was try and split up the processing between the two cores ( here comes the nightmare)
+
+
+
+
+
 The most helpful resources probably come from:
 
 [xapp1078-amp-linux-bare-metal](https://www.xilinx.com/support/documentation/application_notes/xapp1078-amp-linux-bare-metal.pdf)
