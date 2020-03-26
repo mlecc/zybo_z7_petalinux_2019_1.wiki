@@ -24,10 +24,17 @@ I typically like to copy the hw description file into the petalinux directory to
 
 We need to copy over the HW description file. This should already happen in a previous step but, make sure that the HW def file is exported to the SDK, In Vivado *File->Export->Export Hardware* and make sure to check the *Include Bitstream* box.
 
-``` ~/zybo_z7_petalinux_2019_1/peta_zybo/$ cp ../vivado/base/base.sdk/base_wrapper.hdf .
+``` ~/zybo_z7_petalinux_2019_1/peta_zybo/$ cp ../vivado/base/base.sdk/base_wrapper.hdf ./ ```
 ``` ~/zybo_z7_petalinux_2019_1/peta_zybo/$ petalinux-config --get-hw-description=./ ```
 
+At this point petalinux is configured with the Vivado HW base design, everything from here forward is linux centric, petalinux tools will now build the linux kernel and bootloader, and generate necessary First Stage BootLoader (FSBL), device tree, and image files.
 
+Please remember, this is NOT configured for an SD card, this is intentionally done this way because I believe the SD card should be used when the design is in a more final stage, otherwise we will be continuously messing with the SD card.
 
+To begin the building process execute the following:
+
+``` petalinux-build ```
+
+And that's it! This shouldn't take but a couple of minutes, since its a minimal design.
 
 
