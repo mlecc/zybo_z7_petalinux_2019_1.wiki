@@ -10,7 +10,7 @@
 *(please note that the download filename may be different)*
 
 ### Vivado 2019.1
-- Download Vivado 2019.1 ( make sure to include the SDK )
+Download Vivado 2019.1 ( make sure to include the SDK )
 ``` https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vivado-design-tools/2019-1.html ```  
 
 Install Vivado
@@ -19,7 +19,7 @@ Install Vivado
 ``` $ sudo ./Xilinx_Vivado_SDK_Web_2019.1_0524_1430_Lin64.bin ```
 
 ### Petalinux 2019.1
-- Download Petalinux 2019.1
+Download Petalinux 2019.1
 
 ```https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/embedded-design-tools/2019-1.html ```  
 
