@@ -18,5 +18,5 @@ The kernel module files are located in the following location with the <petalinu
 
 ``` peta_zybo/project-spec/meta-user/recipes-modules ```
 
-
+``` peta_zybo/$ ls project-spec/meta-user/recipes-modules/waffles ```
 
