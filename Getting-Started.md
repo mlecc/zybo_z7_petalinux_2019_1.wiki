@@ -12,7 +12,8 @@
 ### Vivado 2019.1
 - Download Vivado 2019.1 ( make sure to include the SDK )
 ``` https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vivado-design-tools/2019-1.html ```  
-- Install Vivado
+
+Install Vivado
 ``` $ sudo chmod +x  Xilinx_Vivado_SDK_Web_2019.1_0524_1430_Lin64.bin ```
   
 ``` $ sudo ./Xilinx_Vivado_SDK_Web_2019.1_0524_1430_Lin64.bin ```
