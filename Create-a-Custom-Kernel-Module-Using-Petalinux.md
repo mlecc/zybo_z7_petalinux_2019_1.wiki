@@ -12,7 +12,7 @@ Petalinux has created a skeleton template code for the waffles module. It is a s
 
 ``` peta_zybo/$ petalinux-build ```
 
-As it stands, the module is built and inserted into the linux kernel. There are two ways to test the kernel, reprogram the FPGA or use SCP to transfer the kernel to the ZYBO
+Once it has successfully completed, the module will be built and inserted into the linux kernel. There are two ways to test the kernel, reprogram the FPGA or use SCP to transfer the kernel to the ZYBO
 
 If you are unsure where the kernel driver is located, lets use the find command!
 
