@@ -20,6 +20,9 @@ Navigate to the top level Petalinux project directory (peta_zybo)
 
 ```  peta_zybo/$ find ./ -name "*.ko"  ```
 
+This should display a bunch of modules, what we are interested in is (keep in mind, the 4.19.0.xxx may be different):
+
+``` peta_zybo/build/tmp/sysroots-components/plnx_zynq7/waffles/lib/modules/4.19.0-xilinx-v2019.1/extra/waffles.ko ```
 
 
 
