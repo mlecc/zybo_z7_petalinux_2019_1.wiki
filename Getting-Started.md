@@ -72,11 +72,13 @@ I am not perfect so please give constructive criticism!
 - Vivado and Petalinux versions used for this guide is 2019.1 ( vivado and petalinux versions must match! )
 - This has not been tested with other versions of Vivado and petalinux, but as long as the versions match, everything should be the same....until Vitis! We will save that for another tutorial
 
+*(please note that the download filename may be different)*
+
 ### Vivado 2019.1
 - Download Vivado 2019.1 ( make sure to include the SDK )
 ``` https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vivado-design-tools/2019-1.html ```  
 - Install Vivado
-``` $ sudo chmod +x  ```  
+``` $ sudo chmod +x  Xilinx_Vivado_SDK_Web_2019.1_0524_1430_Lin64.bin```  
 
 ### Petalinux 2019.1
 - Download Petalinux 2019.1
@@ -84,51 +86,6 @@ I am not perfect so please give constructive criticism!
 ``` sudo chmod +x petalinux-v2019.1-final-installer.run ```  
 ``` sudo mv petalinux-v2019.1-final-installer.run ```
 
-### 
-
-
-```bash
-auto eth0
-iface eth0 inet static
-  address 192.168.137.2
-  netmask 255.255.255.0
-  gateway 192.168.137.1
-  dns-nameservers 8.8.8.8
-```
-
-Be sure to set your hosts IP address to `192.168.137.1`.
-
-### Connection
-Put the SD card back in your embedded platform, connect it to your host computer and determine the device by looking in the `/dev` folder.
-Make a serial connection to it using socat: 
-
-```bash
-sudo socat - /dev/ttyUSB1,rawer,b115200,crnl
-```
-
-`rawer` makes terminal pass input and output almost unprocessed and turns off echo, `b115200` sets the baudrate to 115200 and `crnl` sets up correct line termination.
-
-Now you should have a serial connection to your target device, where `bash` commands can be issued.
-
-### Changing Shell 
-As default the Linux installation uses `sh` shell. 
-Many prefer the `bash` shell as it provides useful features such as tab completion and command history.
-Changing to the `bash` shell is done and specifying it as login shell is done:
-
-```bash
-chsh -s /bin/bash
-```
-
-### Creating a new User
-
-It is not advisable to run all commands as root, so we will create a new user and add it to the `sudo` group:
-
-```bash
-useradd -m -d /home/<user> <user>
-passwd <user>
-adduser <user> sudo
-login <user>
-```
 
 ### SSH
 
@@ -145,4 +102,4 @@ Have fun :)
 ***
 Maintainers: 
 
-Thomas Søndergaard Christensen <thsc@mmmi.sdu.dk> 
+Matt Leccadito <leccaditomt@gmail.com> 
