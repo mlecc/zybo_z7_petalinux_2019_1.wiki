@@ -35,8 +35,17 @@ Many times in the past I have tried to dive into petalinux, but I do not think t
 
 4. Hello Petalinux
  - This is were things changed, at first Petalinux is super intimidating, what does it even do? Let me tell you what it does, it does everything. Learn how to use it.
+ - After many hours spent going through the documentation, petalinux downloads, and compiles the kernel, uboot, generates the device tree (Holy Cows this actually works now!), not only that, but it has directories specifically for user customization for the device tree and kernel! So you don't have to muck with anything within the kernel, except for typical menuconfig things.
+- I was able to successfully get petalinux up and running and able to communicate over ethernet. Next step, test out a simple program, how do I compile it and get it on the board? Cross-compile, easy as pie, source Vivado settings, use the cross compiler, scp the binary over, bam.
+- Not only that, but you can boot over JTAG!! Yesyesyes! No more SD card shenanigans.
+- I was able with slight modification to get petalinux up and running, constrain it to a single core (petalinux user guide maxcpus=1 in bootargs) and simultaneously, open the Xilinx SDK, launch the debugger, and run a bare-metal design with interrupts, on the other CPU Yayyyyy. Mission Accomplished.
 
+5. Petalinux custom kernel driver
+- Have you ever googled something and found absolutely nothing in regards to what you are trying to do? Google "petalinux custom kernel driver tutorial" Yes, you will have plenty of "how to load a kernel module in petalinux, or here's the most simple hello world kernel driver that does nothing but a print statement"
 
+- Did you know petalinux generates a template with a makefile for you automagically? Woooo, but wait....How do I communicate with the hardware? How do I read memory addresses on the Zynq in the linux kernel? what are these init and exit functions? What does linux kernel syntax look like? How do I adopt it to the Zynq? I am so confused...
+
+- Welcome to this guide! I will try my best attempt to explain how to build a HW design, build petalinux, and create a kernel driver to interact with said hardware.
 
 
 
