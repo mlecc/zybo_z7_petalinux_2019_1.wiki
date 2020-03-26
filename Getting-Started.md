@@ -3,11 +3,14 @@ The following guide will help you get started with your freshly installed Linaro
 ***
 
 ### Prerequisites
-- Embedded platform with Linaro Linux 
-- openssh-server installed on your host computer, [guide](https://help.ubuntu.com/lts/serverguide/openssh-server.html).
+- Knowledge of Linux ( This tutorial was developed on a host machine using Ubuntu 18.04
+- Knowledge of how to use Vivado, build a basic block design project
+- Vivado and Petalinux versions used for this guide is 2019.1 ( vivado and petalinux versions must match! )
+- Download petalinux 2019.1
+```https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/embedded-design-tools/2019-1.html```  
 
-### Configuring IP addresses
-The easiest way to persistently change to a static IP address of the target is by inserting the SD card in the host computer and changing the `/etc/network/interfaces` file to the following: 
+### 
+
 
 ```bash
 auto eth0
