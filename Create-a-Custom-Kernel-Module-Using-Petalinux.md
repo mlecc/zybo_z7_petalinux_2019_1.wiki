@@ -2,13 +2,19 @@
 
 Petalinux creates a template of a module for you automatically, as well as all auxiliary files necessary to build the module and include it in the Linux Kernel
 
-``` 
-zybo_z7_petalinux_2019_1/peta_zybo/$ petalinux-create -t modules --name <name_of_module> --enable ```
+``` peta_zybo/$ petalinux-create -t modules --name <name_of_module> --enable ```
 
 For this example, we will be using the module named "waffles", this is arbitrary, it can be anything within reason
 
-``` 
-zybo_z7_petalinux_2019_1/peta_zybo/$ petalinux-create -t modules --name waffles --enable ```
+``` peta_zybo/$ petalinux-create -t modules --name waffles --enable ```
+
+After the module template code is generated let's go see where it is located.
+
+Whenever we are making changes, all user created content goes in the *project_spec* directory.
+
+The kernel module files are located in the following location with the <petalinux_top_dir> set as peta_zybo:
+
+`` peta_zybo/project-spec/meta-user/recipes-modules ```
 
 
-peta_zybo/project-spec/meta-user/recipes-modules
+
