@@ -36,11 +36,25 @@ If the Zybo is still booted with Linux, get the ip address using the ifconfig
 Using SCP, transfer the kernel module over to the Zybo
 ``` scp ./build/tmp/sysroots-components/plnx_zynq7/waffles/lib/modules/4.19.0-xilinx-v2019.1/extra/waffles.ko root@192.168.200.54:/home/root ```
 
+List currently loaded modules using lsmod, don't worry about any messages regarding tainting the kernel
+
 ```  
 root@peta_zybo:~# lsmod  
     Not tainted  
 uio_pdrv_genirq 16384 0 - Live 0xbf000000  
 ```
+
+### Load the waffles kernel module
+
+```  
+root@peta_zybo:~# modprobe waffles  
+waffles: loading out-of-tree module taints kernel.  
+<1>Hello module world.  
+<1>Module parameters were (0xdeadbeef) and "default"  
+```  
+
+
+
 
 
 
