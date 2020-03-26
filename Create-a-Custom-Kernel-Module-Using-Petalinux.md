@@ -13,7 +13,9 @@ After the module template code is generated let's go see where it is located.
 Whenever we are making changes, all user created content goes in the *project_spec* directory.
 
 The kernel module files are located in the following location with the <petalinux_top_dir> set as peta_zybo:
+
 ``` <petalinux_project_top_dir>/project-spec/meta-user/recipes-modules ```
+
 ``` peta_zybo/project-spec/meta-user/recipes-modules ```
 
 
