@@ -24,6 +24,21 @@ Many times in the past I have tried to dive into petalinux, but I do not think t
  - I was not able to run both the lWip stack and the IP cores together in one program, my assumption is that there is just too much going on between the TCP socket comms and various IP cores operating in slave mode ( requires tighter timing constraints over Master, as a slave you are waiting and responding via the protocol and must remain within protocol timing limitations, as opposed to polling a sensor for data )
  - Naturally my next step was try and split up the processing between the two cores ( here comes the nightmare)
 
+2. Bare metal implementation running on multiple cores
+- Based on the app note this is supposed to be possible, but again as far as efficient workflow goes, SD card again...how am I going to debug this easily? Every time I make a change I need to do this whole SD card game again, time consuming, also how do I debug the whole AMP process easily?
+- I tried many different methods, nothing worked, still not able to run SMP or AMP bare metal implementations together, what happened? Something with interrupts not able to make it through to CPU1, many issues, debugging was a pain, constantly having to reconfigure things, power off the board, reprogram fpga, debugging multiple cpus, making sure one doesn't initialize something twice, little documentation on the subject, pass. 
+
+3. Real Time Operating System
+ - This is going to work this time, its an RTOS! Oh but wait, FreeRTOS ported to Xilinx does not support multi-core processing....But! there are third party ports of FreeRTOS that you can use!! Yay!! Who knows how to import this into Xilinx? How long is this port going to be supported until the next Xilinx update? What do I do now that Vitis is here? Who is maintaining this? Is there even documentation on how to use it? Why does this website look like its from 1990...
+ - I was able to successfully get my design ported into the FreeRTOS framework, actually it was really simple (with previous knowledge of ChibiOS, and programming with threads, etc..) Plus they had some very nice examples that worked out of the box! (a rare occurrence)
+ - Still same issues with being on a single CPU, there's some examples about running in SMP or AMP mode, but AMP with FreeRTOS, um how do you do this? Is there documentation? I tried, couldn't get anything to work with multiple cpus...Again, if someone knows of an easy way of doing this, be my guest and please educate me!
+
+4. Hello Petalinux
+ - This is were things changed, at first Petalinux is super intimidating, what does it even do? Let me tell you what it does, it does everything. Learn how to use it.
+
+
+
+
 
 
 
