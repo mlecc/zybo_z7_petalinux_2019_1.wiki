@@ -8,9 +8,12 @@ This tutorial will create a simple base design
 ### Vivado base design
 Open vivado
 ``` $ vivado ```
+
 Open vivado in the background
 ``` $ vivado & ```
+
 Open Vivado in the background in a separate process from the terminal window (you can close the terminal window and Vivado will still run
 ``` $ (vivado &) ```
+
 If you prefer to not have the excessive vivado log files all over the place, add the -nolog and -nojournal flags
 ``` $ vivado -nolog -nojournal ```
