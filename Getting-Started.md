@@ -4,6 +4,8 @@ In my eternal journey of life exploring FPGAs and mastering every aspect that I 
 
 I hope this guide will help close the gap in understanding the intricacies of embedded linux on Xilinx devices. There are plenty of ways to do all kinds of things with embedded linux, yes I am aware, however, I prefer to have a workflow that is efficient, and requires as little customization as possible to achieve the foundation of what I am trying to do.
 
+As an experienced user of Xilinx FPGAs, to understand how this whole process works took me weeks, don't feel bad if you don't get it.
+
 A little background, I was working on a system that would act as a Hardware-in-the-loop translation board. Basically there is a program running on the host machine that would send out data over a TCP socket updating at a rate of 100Hz, and send out the data through its respective hardware IP cores in a "Slave" configuration. The objective is to be able to connect this system to a Device Under Test (DUT) such as a microcontroller, and act as a slave sensor device, e.g barometric pressure sensor. The IP cores consist of xilinx provided IP cores, UART, SPI, I2C (since most digital MEMs sensors communicate over these protocols).
 
 What makes this project particularly interesting, is that first it is operating in a slave mode, which almost every kernel driver for Xilinx IP included in the kernel, does not support slave mode. If anyone has a comment on this please let me know! With the vast amount of information on the internet, it is entirely possible that it exists.
