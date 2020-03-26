@@ -53,11 +53,10 @@ waffles: loading out-of-tree module taints kernel.
 <1>Module parameters were (0xdeadbeef) and "default"  
 ```  
 
-
-
-
-
-
+### To un-load the module
+``` root@peta_zybo:~# rmmod waffles  
+Goodbye module world.  
+``` 
 
 
 ### Modify kernel code
