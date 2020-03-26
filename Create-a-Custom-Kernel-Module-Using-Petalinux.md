@@ -33,8 +33,14 @@ If the Zybo is still booted with Linux, get the ip address using the ifconfig
 
 ``` root@peta_zybo:~# ifconfig ```
 
+Using SCP, transfer the kernel module over to the Zybo
 ``` scp ./build/tmp/sysroots-components/plnx_zynq7/waffles/lib/modules/4.19.0-xilinx-v2019.1/extra/waffles.ko root@192.168.200.54:/home/root ```
 
+```  
+root@peta_zybo:~# lsmod  
+    Not tainted  
+uio_pdrv_genirq 16384 0 - Live 0xbf000000  
+```
 
 
 
