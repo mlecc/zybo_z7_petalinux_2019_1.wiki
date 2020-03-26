@@ -54,7 +54,8 @@ waffles: loading out-of-tree module taints kernel.
 ```  
 
 ### To un-load the module
-``` root@peta_zybo:~# rmmod waffles  
+```  
+root@peta_zybo:~# rmmod waffles
 Goodbye module world.  
 ``` 
 
@@ -78,3 +79,5 @@ List the contents of the waffles module
 In your favorite text editor, open the kernel module c file *waffles.c*
 
 ``` peta_zybo/$ vim project-spec/meta-user/recipes-modules/waffles/files/waffles.c ```
+
+
