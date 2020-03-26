@@ -1,13 +1,33 @@
-The following guide will help you get started with your freshly installed Linaro Linux.
+The following guide will help you get started with your custom kernel driver development
 
+In my eternal journey of life exploring FPGAs and mastering every aspect that I can I have been diving into developing a system to take advantage of multi-core processing. Looking through all of the Documentation that Xilinx provides, I have implemented just about every example design provided (albeit just about everything is from years ago).
+
+The most helpful resources probably come from [UG1078]<https://www.xilinx.com/support/documentation/application_notes/xapp1078-amp-linux-bare-metal.pdf>
+
+*Please be advised* This guide will be using practices that I have developed over years of working with the Xilinx toolset and my own experience with Linux. Many of the file path locations that I use are my own personal decisions, e.g if you prefer to install petalinux or vivado in different directories, be my guest, I will be sharing my workflow and providing tips to hopefully make everyone love FPGAs!!! If only....ok now for the fun stuff!
+
+If you have a better way of performing a task, please feel free to reach out to me and let me know! 
+
+I am not perfect so please give constructive criticism!
 ***
 
 ### Prerequisites
 - Knowledge of Linux ( This tutorial was developed on a host machine using Ubuntu 18.04
 - Knowledge of how to use Vivado, build a basic block design project
 - Vivado and Petalinux versions used for this guide is 2019.1 ( vivado and petalinux versions must match! )
-- Download petalinux 2019.1
+- This has not been tested with other versions of Vivado and petalinux, but as long as the versions match, everything should be the same....until Vitis! We will save that for another tutorial
+
+### Vivado 2019.1
+- Download Vivado 2019.1 ( make sure to include the SDK )
+``` https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/vivado-design-tools/2019-1.html ```  
+- Install Vivado
+``` $ sudo chmod +x  ```  
+
+### Petalinux 2019.1
+- Download Petalinux 2019.1
 ```https://www.xilinx.com/support/download/index.html/content/xilinx/en/downloadNav/embedded-design-tools/2019-1.html```  
+``` sudo chmod +x petalinux-v2019.1-final-installer.run ```  
+``` sudo mv petalinux-v2019.1-final-installer.run ```
 
 ### 
 
