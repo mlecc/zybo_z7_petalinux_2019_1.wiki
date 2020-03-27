@@ -40,3 +40,15 @@ And that's it! This shouldn't take but a couple of minutes, since its a minimal 
 Once it is finished building everything, connect the Zybo, make sure the jumper is in JTAG mode, and boot linux over JTAG. I have noticed various issues using the *-PREBUILT* construct, something where it just hangs on loading, so I found this following command works the best:
 
 ``` petalinux-boot --jtag --fpga --bitstream images/linux/system.bit --v --kernel ```
+
+
+### Important locations
+Location of all kernel-source module source code
+
+<peta_top_dir>/build/tmp/work-shared/plnx-zynq7/kernel-source/drivers
+
+<peta_top_dir>/project-spec/meta-user/
+
+
+
+
