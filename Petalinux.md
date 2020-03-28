@@ -49,6 +49,7 @@ Location of all kernel-source module source code
 
 <peta_top_dir>/project-spec/meta-user/
 
+scp $(find ./ -name "*waffles.ko") root@192.168.200.54:/home/root
 
 
 
